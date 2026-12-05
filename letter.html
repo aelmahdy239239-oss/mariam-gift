@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>إلى شخص مميز</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Dancing+Script:wght@500;700&family=Aref+Ruqaa:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #0a0705;
+        font-family: "Cairo", sans-serif;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      /* =====================================
+              SCENE 1 : THE PAPER
+      ===================================== */
+
+      .scene {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 1s ease;
+      }
+
+      .burn-scene {
+        background:
+          radial-gradient(circle at 50% 42%, #2a1a10 0%, #150d08 38%, #080504 72%),
+          #080504;
+        opacity: 1;
+      }
+
+      .burn-scene.gone {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .burn-scene.gone .lighter {
+        opacity: 0;
+        transition: opacity 0.5s ease;
+      }
+
+      .warm {
+        position: absolute;
+        inset: -10%;
+        pointer-events: none;
+        background: radial-gradient(
+          circle at 76% 84%,
+          rgba(255, 158, 66, 0.34),
+          rgba(255, 96, 22, 0.12) 32%,
+          transparent 60%
+        );
+        opacity: 0.28;
+        transition: opacity 0.4s linear;
+      }
+
+      .paper {
+        position: relative;
+        width: min(74vw, 42vh);
+        aspect-ratio: 3 / 4;
+        transform-origin: 50% 60%;
+        filter: drop-shadow(0 26px 46px rgba(0, 0, 0, 0.65));
+        will-change: transform;
+      }
+
+      .paper canvas {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 2px;
+      }
+
+      /* ---- Lighter ---- */
+
+      .lighter {
+        position: absolute;
+        right: 4%;
+        bottom: -2%;
+        width: 19%;
+        transform: rotate(-7deg);
+        pointer-events: none;
+      }
+
+      .lighter svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55));
+      }
+
+      .flame {
+        position: absolute;
+        left: 50%;
+        top: -2%;
+        width: 46%;
+        height: 34%;
+        transform: translate(-50%, -100%);
+        transform-origin: 50% 100%;
+        animation: flicker 0.9s ease-in-out infinite alternate;
+        filter: blur(0.4px);
+      }
+
+      .flame i {
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        transform: translateX(-50%);
+        border-radius: 50% 50% 45% 45% / 62% 62% 38% 38%;
+        display: block;
+      }
+
+      .flame i:nth-child(1) {
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+          circle at 50% 78%,
+          rgba(255, 214, 120, 0.95),
+          rgba(255, 140, 30, 0.85) 45%,
+          rgba(255, 90, 10, 0.25) 72%,
+          transparent 82%
+        );
+        filter: blur(3px);
+      }
+
+      .flame i:nth-child(2) {
+        width: 52%;
+        height: 66%;
+        background: linear-gradient(
+          to top,
+          rgba(255, 255, 220, 0.95),
+          rgba(255, 205, 90, 0.8) 60%,
+          rgba(255, 150, 40, 0) 100%
+        );
+        filter: blur(1px);
+      }
+
+      .flame i:nth-child(3) {
+        width: 22%;
+        height: 30%;
+        background: rgba(255, 255, 255, 0.9);
+        filter: blur(1.5px);
+      }
+
+      @keyframes flicker {
+        0% {
+          transform: translate(-50%, -100%) scale(1, 1) rotate(-2deg);
+          opacity: 0.92;
+        }
+        40% {
+          transform: translate(-50%, -101%) scale(0.94, 1.07) rotate(2deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translate(-50%, -99%) scale(1.05, 0.95) rotate(-1deg);
+          opacity: 0.9;
+        }
+      }
+
+      .hint {
+        position: absolute;
+        bottom: 8%;
+        left: 50%;
+        transform: translateX(-50%);
+        color: rgba(255, 235, 220, 0.75);
+        font-size: 15px;
+        letter-spacing: 0.5px;
+        white-space: nowrap;
+        opacity: 0;
+        animation: hintIn 1.2s ease 0.4s forwards;
+        transition: opacity 0.6s ease;
+      }
+
+      .hint.out {
+        opacity: 0 !important;
+        animation: none;
+      }
+
+      @keyframes hintIn {
+        from {
+          opacity: 0;
+          transform: translate(-50%, 8px);
+        }
+        to {
+          opacity: 0.85;
+          transform: translate(-50%, 0);
+        }
+      }
+
+      /* =====================================
+              SCENE 2 : THE MESSAGE
+      ===================================== */
+
+      .msg-scene {
+        opacity: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(circle at top right, #8b001f, transparent 35%),
+          radial-gradient(circle at bottom left, #ff4d6d, transparent 30%),
+          linear-gradient(135deg, #140005, #3d0010, #65001d);
+        color: #fff;
+        overflow: hidden;
+      }
+
+      .msg-scene.show {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .msg-glow {
+        position: absolute;
+        width: 130vmin;
+        height: 130vmin;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -55%);
+        background: radial-gradient(
+          circle,
+          rgba(255, 77, 109, 0.22),
+          rgba(255, 0, 60, 0.08) 42%,
+          transparent 68%
+        );
+        pointer-events: none;
+      }
+
+      .msg-inner {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 760px;
+        padding: 0 26px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .msg-inner > * {
+        opacity: 0;
+        transform: translateY(14px);
+        transition:
+          opacity 0.9s ease,
+          transform 0.9s ease;
+      }
+
+      .msg-scene.show .msg-inner > * {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .msg-scene.show .kicker {
+        transition-delay: 0.15s;
+      }
+      .msg-scene.show .heart {
+        transition-delay: 0.45s;
+      }
+      .msg-scene.show .rule {
+        transition-delay: 0.75s;
+      }
+      .msg-scene.show h1 {
+        transition-delay: 1s;
+      }
+      .msg-scene.show .small {
+        transition-delay: 1.6s;
+      }
+      .msg-scene.show .btn {
+        transition-delay: 2.3s;
+      }
+
+      .kicker {
+        font-size: 11px;
+        letter-spacing: 0.55em;
+        text-transform: uppercase;
+        color: #ffd166;
+        opacity: 0.75;
+        margin-bottom: 26px;
+        padding-right: 0.55em;
+      }
+
+      .heart {
+        width: 62px;
+        height: 62px;
+        filter: drop-shadow(0 0 26px rgba(255, 120, 140, 0.75));
+        animation: beat 3.2s ease-in-out infinite;
+      }
+
+      .heart svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      @keyframes beat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        12% {
+          transform: scale(1.09);
+        }
+        24% {
+          transform: scale(1);
+        }
+        36% {
+          transform: scale(1.05);
+        }
+      }
+
+      .rule {
+        display: block;
+        width: 92px;
+        height: 1px;
+        margin: 30px 0 26px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 209, 102, 0.55),
+          transparent
+        );
+      }
+
+      .msg-scene h1 {
+        font-size: clamp(28px, 8.4vw, 54px);
+        line-height: 1.45;
+        font-weight: 900;
+        background: linear-gradient(45deg, #fff, #ffd166, #ff4d6d);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .small {
+        margin-top: 22px;
+        font-family: "Aref Ruqaa", "Cairo", serif;
+        font-size: clamp(15px, 4.2vw, 20px);
+        color: #ffb3c1;
+        opacity: 0.9;
+        line-height: 1.9;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 42px;
+        padding: 17px 44px;
+        border-radius: 50px;
+        text-decoration: none;
+        color: #fff;
+        font-size: 17px;
+        font-weight: 600;
+        background: linear-gradient(45deg, #ff003c, #ff758f);
+        box-shadow: 0 15px 40px rgba(255, 0, 60, 0.4);
+        transition:
+          transform 0.4s ease,
+          box-shadow 0.4s ease;
+      }
+
+      .btn-heart {
+        width: 18px;
+        height: 18px;
+        opacity: 0.9;
+        flex: none;
+      }
+
+      .btn:hover {
+        transform: translateY(-6px) scale(1.04);
+        box-shadow: 0 25px 60px rgba(255, 0, 60, 0.6);
+      }
+
+      /* small floating hearts in scene 2 */
+
+      .floating {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .floating span {
+        position: absolute;
+        bottom: -40px;
+        width: 16px;
+        height: 16px;
+        opacity: 0.55;
+        animation: floatUp linear infinite;
+      }
+
+      .floating span svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      @keyframes floatUp {
+        from {
+          transform: translateY(0) rotate(0deg);
+          opacity: 0;
+        }
+        15% {
+          opacity: 0.75;
+        }
+        to {
+          transform: translateY(-108vh) rotate(35deg);
+          opacity: 0;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flame,
+        .heart,
+        .floating span {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ============ SCENE 1 ============ -->
+
+    <div class="scene burn-scene" id="burnScene">
+      <div class="warm" id="warm"></div>
+
+      <div class="paper" id="paper">
+        <canvas id="pc"></canvas>
+
+        <div class="lighter">
+          <div class="flame"><i></i><i></i><i></i></div>
+
+          <svg viewBox="0 0 64 128" aria-hidden="true">
+            <defs>
+              <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#7f858c" />
+                <stop offset="0.16" stop-color="#eef2f6" />
+                <stop offset="0.44" stop-color="#b3bac2" />
+                <stop offset="0.7" stop-color="#f2f6fa" />
+                <stop offset="1" stop-color="#767c83" />
+              </linearGradient>
+              <linearGradient id="chrome2" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#676d74" />
+                <stop offset="0.28" stop-color="#d5dbe2" />
+                <stop offset="0.62" stop-color="#949ba3" />
+                <stop offset="1" stop-color="#585e65" />
+              </linearGradient>
+            </defs>
+
+            <rect x="13" y="28" width="38" height="16" rx="5" fill="url(#chrome2)" />
+            <rect x="11" y="43" width="42" height="82" rx="8" fill="url(#chrome)" />
+            <rect x="15" y="47" width="9" height="74" rx="4" fill="#ffffff" opacity="0.32" />
+            <rect x="44" y="47" width="5" height="74" rx="2" fill="#3f444a" opacity="0.35" />
+            <circle cx="32" cy="25" r="8.5" fill="url(#chrome2)" />
+            <circle cx="32" cy="25" r="3.2" fill="#33383e" />
+            <rect x="29" y="11" width="6" height="9" rx="2" fill="#2a2a2a" />
+            <ellipse cx="32" cy="11" rx="3" ry="1.8" fill="#ff8a2b" />
+          </svg>
+        </div>
+      </div>
+      <div class="hint" id="hint">المس الورقة</div>
+    </div>
+
+    <!-- ============ SCENE 2 ============ -->
+
+    <section class="scene msg-scene" id="msgScene">
+      <div class="msg-glow"></div>
+      <div class="floating" id="floating"></div>
+
+      <div class="msg-inner">
+        <p class="kicker">A Little Surprise</p>
+
+        <div class="heart">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path
+              d="M16 29S3 21.2 3 12.9C3 8.6 6.3 5.4 10.3 5.4c2.4 0 4.5 1.2 5.7 3.1 1.2-1.9 3.3-3.1 5.7-3.1 4 0 7.3 3.2 7.3 7.5C29 21.2 16 29 16 29z"
+              fill="#ff8fa3"
+            />
+          </svg>
+        </div>
+
+        <span class="rule"></span>
+
+        <h1>فيه حاجات... حتى النار<br />مش بتقدر تمحيها</h1>
+
+        <p class="small" id="smallLine">وأجمل ذكرى، هي اللي بتفضل عايشة جوانا.</p>
+
+        <a class="btn" href="home.html"><span>خدني جوه</span>
+          <svg class="btn-heart" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 29S3 21.2 3 12.9C3 8.6 6.3 5.4 10.3 5.4c2.4 0 4.5 1.2 5.7 3.1 1.2-1.9 3.3-3.1 5.7-3.1 4 0 7.3 3.2 7.3 7.5C29 21.2 16 29 16 29z" fill="currentColor"/>
+          </svg></a>
+      </div>
+    </section>
+
+    <script>
+      /* =====================================
+              Helpers
+      ===================================== */
+
+      const $ = (id) => document.getElementById(id);
+
+      const paperEl = $("paper");
+      const canvas = $("pc");
+      const ctx = canvas.getContext("2d");
+      const burnScene = $("burnScene");
+      const msgScene = $("msgScene");
+      const warm = $("warm");
+      const hint = $("hint");
+
+      const params = new URLSearchParams(location.search);
+      const debugFrame = params.has("frame") ? parseFloat(params.get("frame")) : null;
+      const forceMsg = params.get("scene") === "msg";
+      let fmin = 0, fmax = 0;
+
+      const DPR = Math.min(window.devicePixelRatio || 1, 2);
+      const MASK_SCALE = 1;
+
+      let W = 0,
+        H = 0;
+      let maskW = 0,
+        maskH = 0;
+      let field = null;
+      let maskCanvas, maskCtx, maskData, heatData, heatCanvas, heatCtx;
+      let scorchCanvas, scorchCtx, scorchData;
+      let paperCanvas, paperCtx;
+      let embers = [];
+      let burnStart = 0;
+      let burning = false;
+      let done = false;
+
+      /* =====================================
+              Paper texture
+      ===================================== */
+
+      function rand(a, b) {
+        return a + Math.random() * (b - a);
+      }
+
+      function buildPaper() {
+        const c = document.createElement("canvas");
+        c.width = Math.round(W * DPR);
+        c.height = Math.round(H * DPR);
+        const g = c.getContext("2d");
+        g.scale(DPR, DPR);
+
+        // base
+        const base = g.createLinearGradient(0, 0, W * 0.6, H);
+        base.addColorStop(0, "#f8f2e2");
+        base.addColorStop(0.55, "#f3ebd8");
+        base.addColorStop(1, "#e9dfc8");
+        g.fillStyle = base;
+        g.fillRect(0, 0, W, H);
+
+        // soft light from the top
+        const glow = g.createRadialGradient(W * 0.42, H * 0.2, 0, W * 0.42, H * 0.2, W * 0.95);
+        glow.addColorStop(0, "rgba(255,255,255,0.55)");
+        glow.addColorStop(1, "rgba(255,255,255,0)");
+        g.fillStyle = glow;
+        g.fillRect(0, 0, W, H);
+
+        // grain
+        for (let i = 0; i < W * H * 0.05; i++) {
+          const x = Math.random() * W;
+          const y = Math.random() * H;
+          const a = Math.random() * 0.05;
+          g.fillStyle = Math.random() > 0.5 ? `rgba(120,95,60,${a})` : `rgba(255,255,255,${a * 1.6})`;
+          g.fillRect(x, y, 1, 1);
+        }
+
+        // fibres
+        g.lineWidth = 0.6;
+        for (let i = 0; i < 90; i++) {
+          g.strokeStyle = `rgba(150,120,80,${rand(0.02, 0.06)})`;
+          const y = Math.random() * H;
+          g.beginPath();
+          g.moveTo(0, y);
+          g.bezierCurveTo(W * 0.3, y + rand(-6, 6), W * 0.7, y + rand(-6, 6), W, y + rand(-4, 4));
+          g.stroke();
+        }
+
+        // horizontal fold
+        const fy = H * 0.47;
+        const fold = g.createLinearGradient(0, fy - 6, 0, fy + 6);
+        fold.addColorStop(0, "rgba(120,95,60,0)");
+        fold.addColorStop(0.5, "rgba(120,95,60,0.10)");
+        fold.addColorStop(0.52, "rgba(255,255,255,0.5)");
+        fold.addColorStop(1, "rgba(120,95,60,0)");
+        g.fillStyle = fold;
+        g.fillRect(0, fy - 6, W, 12);
+
+        // coffee ring
+        const cx = W * 0.72,
+          cy = H * 0.79,
+          r = W * 0.105;
+        g.save();
+        g.globalAlpha = 0.5;
+        for (let k = 0; k < 3; k++) {
+          g.beginPath();
+          g.strokeStyle = `rgba(150,108,62,${0.16 - k * 0.03})`;
+          g.lineWidth = 2.6 - k * 0.6;
+          g.arc(cx, cy, r + k * 1.6, rand(0, 6.28), rand(0, 6.28) + 5.6);
+          g.stroke();
+        }
+        g.beginPath();
+        g.fillStyle = "rgba(160,120,70,0.05)";
+        g.arc(cx, cy, r, 0, 6.28);
+        g.fill();
+        g.restore();
+
+        // vignette on the sheet
+        const vg = g.createRadialGradient(W * 0.5, H * 0.45, W * 0.3, W * 0.5, H * 0.5, W * 0.95);
+        vg.addColorStop(0, "rgba(90,70,40,0)");
+        vg.addColorStop(1, "rgba(90,70,40,0.14)");
+        g.fillStyle = vg;
+        g.fillRect(0, 0, W, H);
+
+        // handwriting
+        g.save();
+        g.translate(W * 0.5, H * 0.44);
+        g.rotate(-0.035);
+        g.fillStyle = "#2a3a63";
+        g.textAlign = "center";
+        g.textBaseline = "middle";
+        g.font = `${Math.round(W * 0.185)}px "Dancing Script", cursive`;
+        g.shadowColor = "rgba(42,58,99,0.25)";
+        g.shadowBlur = 1;
+        g.fillText("I love you", 0, 0);
+        g.restore();
+
+        g.save();
+        g.translate(W * 0.545, H * 0.555);
+        g.fillStyle = "#2f3f68";
+        g.textAlign = "center";
+        g.textBaseline = "middle";
+        g.font = `${Math.round(W * 0.085)}px "Aref Ruqaa", serif`;
+        g.fillText("أحبك", 0, 0);
+        g.restore();
+
+        paperCanvas = c;
+        paperCtx = g;
+      }
+
+      /* =====================================
+              Burn field (noise + distance)
+      ===================================== */
+
+      function valueNoiseGrid(w, h, cell) {
+        const gw = Math.ceil(w / cell) + 2;
+        const gh = Math.ceil(h / cell) + 2;
+        const grid = new Float32Array(gw * gh);
+        for (let i = 0; i < grid.length; i++) grid[i] = Math.random();
+        return { grid, gw, gh, cell };
+      }
+
+      function sampleNoise(n, x, y) {
+        const fx = x / n.cell,
+          fy = y / n.cell;
+        const x0 = Math.floor(fx),
+          y0 = Math.floor(fy);
+        const tx = fx - x0,
+          ty = fy - y0;
+        const sx = tx * tx * (3 - 2 * tx);
+        const sy = ty * ty * (3 - 2 * ty);
+        const i00 = y0 * n.gw + x0;
+        const a = n.grid[i00],
+          b = n.grid[i00 + 1],
+          c = n.grid[i00 + n.gw],
+          d = n.grid[i00 + n.gw + 1];
+        return (a * (1 - sx) + b * sx) * (1 - sy) + (c * (1 - sx) + d * sx) * sy;
+      }
+
+      function buildField() {
+        maskW = Math.max(2, Math.round(W * MASK_SCALE));
+        maskH = Math.max(2, Math.round(H * MASK_SCALE));
+
+        const n1 = valueNoiseGrid(maskW, maskH, Math.max(3, maskW * 0.035));
+        const n2 = valueNoiseGrid(maskW, maskH, Math.max(7, maskW * 0.1));
+        const n3 = valueNoiseGrid(maskW, maskH, Math.max(14, maskW * 0.24));
+
+        // seed = where the flame touches the paper (bottom right)
+        const sx = 0.9;
+        const sy = 0.94;
+
+        const raw = new Float32Array(maskW * maskH);
+        let maxd = 0.0001;
+
+        for (let j = 0; j < maskH; j++) {
+          for (let i = 0; i < maskW; i++) {
+            const nx = i / (maskW - 1);
+            const ny = j / (maskH - 1);
+            const dx = nx - sx;
+            const dy = (ny - sy) * 0.94;
+            const d = Math.sqrt(dx * dx + dy * dy);
+            raw[j * maskW + i] = d;
+            if (d > maxd) maxd = d;
+          }
+        }
+
+        const jitter = new Float32Array(maskW * maskH);
+        for (let i = 0; i < jitter.length; i++) jitter[i] = (Math.random() - 0.5) * 0.007;
+
+        field = new Float32Array(maskW * maskH);
+        for (let j = 0; j < maskH; j++) {
+          for (let i = 0; i < maskW; i++) {
+            const k = j * maskW + i;
+            const noise =
+              sampleNoise(n1, i, j) * 0.5 +
+              sampleNoise(n2, i, j) * 0.3 +
+              sampleNoise(n3, i, j) * 0.2;
+            const v = raw[k] / maxd + (noise - 0.5) * 0.15 + jitter[k];
+            field[k] = v < 0 ? 0 : v;
+          }
+        }
+
+        maskCanvas = document.createElement("canvas");
+        maskCanvas.width = maskW;
+        maskCanvas.height = maskH;
+        maskCtx = maskCanvas.getContext("2d");
+        maskData = maskCtx.createImageData(maskW, maskH);
+
+        heatCanvas = document.createElement("canvas");
+        heatCanvas.width = maskW;
+        heatCanvas.height = maskH;
+        heatCtx = heatCanvas.getContext("2d");
+        heatData = heatCtx.createImageData(maskW, maskH);
+
+        scorchCanvas = document.createElement("canvas");
+        scorchCanvas.width = maskW;
+        scorchCanvas.height = maskH;
+        scorchCtx = scorchCanvas.getContext("2d");
+        scorchData = scorchCtx.createImageData(maskW, maskH);
+      }
+
+      function smoothstep(t) {
+        t = Math.max(0, Math.min(1, t));
+        return t * t * (3 - 2 * t);
+      }
+
+      function draw(p) {
+        const md = maskData.data;
+        const hd = heatData.data;
+        const sd = scorchData.data;
+
+        for (let i = 0; i < field.length; i++) {
+          const v = p - field[i];
+          const m = i << 2;
+
+          md[m + 3] = v > 0 ? Math.min(255, v * 22000) : 0;
+
+          // scorch on the paper just before the flame reaches it
+          let sa = 0;
+          if (v <= 0 && v > -0.024) {
+            sa = Math.pow(smoothstep((v + 0.024) / 0.024), 1.3) * 255;
+          }
+          sd[m] = 9;
+          sd[m + 1] = 5;
+          sd[m + 2] = 3;
+          sd[m + 3] = sa;
+
+          // glowing embers on the burning edge
+          let ha = 0;
+          let hg = 150,
+            hb = 45;
+          if (v > 0 && v < 0.011) {
+            const k = 1 - v / 0.011;
+            ha = Math.pow(k, 1.4) * 255;
+            hg = 150 + 100 * k;
+            hb = 30 + 90 * k;
+          }
+          hd[m] = 255;
+          hd[m + 1] = hg;
+          hd[m + 2] = hb;
+          hd[m + 3] = ha;
+        }
+
+        maskCtx.putImageData(maskData, 0, 0);
+        heatCtx.putImageData(heatData, 0, 0);
+        scorchCtx.putImageData(scorchData, 0, 0);
+
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.clearRect(0, 0, W, H);
+
+        ctx.drawImage(paperCanvas, 0, 0, W, H);
+
+        ctx.globalCompositeOperation = "multiply";
+        ctx.drawImage(scorchCanvas, 0, 0, W, H);
+
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.drawImage(maskCanvas, 0, 0, W, H);
+
+        ctx.globalCompositeOperation = "lighter";
+        ctx.globalAlpha = 0.9;
+        ctx.drawImage(heatCanvas, 0, 0, W, H);
+        ctx.globalAlpha = 1;
+        ctx.globalCompositeOperation = "source-over";
+      }
+
+      /* =====================================
+              Embers / smoke particles
+      ===================================== */
+
+      function spawnFire(p) {
+        if (p <= 0.004 || p >= 1.0) return;
+        for (let tries = 0; tries < 70; tries++) {
+          const idx = (Math.random() * field.length) | 0;
+          if (Math.abs(p - field[idx]) > 0.018) continue;
+
+          const i = idx % maskW;
+          const j = (idx / maskW) | 0;
+          const x = (i / (maskW - 1)) * W;
+          const y = (j / (maskH - 1)) * H;
+
+          embers.push({
+            type: "flame",
+            x: x + rand(-1.5, 1.5),
+            y: y + rand(-1.5, 1.5),
+            vx: rand(-14, 14),
+            vy: rand(-58, -20),
+            life: 1,
+            decay: rand(1.6, 3.2),
+            size: rand(0.9, 2.4),
+          });
+
+          if (Math.random() < 0.05) {
+            embers.push({
+              type: "smoke",
+              x: x,
+              y: y,
+              vx: rand(-12, 12),
+              vy: rand(-34, -12),
+              life: 1,
+              decay: rand(0.5, 1.0),
+              size: rand(3, 7),
+            });
+          }
+        }
+      }
+
+      function drawFire(dt) {
+        // smoke first (behind the flames)
+        ctx.globalCompositeOperation = "source-over";
+        for (let i = embers.length - 1; i >= 0; i--) {
+          const e = embers[i];
+          if (e.type !== "smoke") continue;
+          e.x += e.vx * dt;
+          e.y += e.vy * dt;
+          e.size += dt * 14;
+          e.life -= e.decay * dt;
+          if (e.life <= 0) {
+            embers.splice(i, 1);
+            continue;
+          }
+          const a = e.life * e.life * 0.07;
+          const g = ctx.createRadialGradient(e.x, e.y, 0, e.x, e.y, e.size * 2.2);
+          g.addColorStop(0, "rgba(70,60,52," + a + ")");
+          g.addColorStop(1, "rgba(80,70,62,0)");
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(e.x, e.y, e.size * 2.2, 0, 6.2832);
+          ctx.fill();
+        }
+
+        // flames
+        ctx.globalCompositeOperation = "lighter";
+        for (let i = embers.length - 1; i >= 0; i--) {
+          const e = embers[i];
+          if (e.type !== "flame") continue;
+          e.x += e.vx * dt;
+          e.y += e.vy * dt;
+          e.vx += rand(-24, 24) * dt;
+          e.life -= e.decay * dt;
+          if (e.life <= 0) {
+            embers.splice(i, 1);
+            continue;
+          }
+          const a = Math.max(0, e.life) * (0.65 + Math.random() * 0.35);
+          const r = e.size * (1.4 + e.life * 1.6);
+          const g = ctx.createRadialGradient(e.x, e.y, 0, e.x, e.y, r * 3.4);
+          g.addColorStop(0, "rgba(255,255,225," + 0.75 * a + ")");
+          g.addColorStop(0.28, "rgba(255,214,120," + 0.55 * a + ")");
+          g.addColorStop(0.6, "rgba(255,132,32," + 0.3 * a + ")");
+          g.addColorStop(1, "rgba(255,60,0,0)");
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(e.x, e.y, r * 3.4, 0, 6.2832);
+          ctx.fill();
+        }
+        ctx.globalCompositeOperation = "source-over";
+      }
+
+      /* =====================================
+              Sequence
+      ===================================== */
+
+      const BURN_MS = params.has("fast") ? 900 : 6800;
+
+      function startBurn() {
+        if (burning || done) return;
+        burning = true;
+        burnStart = performance.now();
+        hint.classList.add("out");
+      }
+
+      function showMessage() {
+        done = true;
+        burnScene.classList.add("gone");
+        msgScene.classList.add("show");
+      }
+
+      let last = 0;
+
+      function loop(now) {
+        const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
+        last = now;
+
+        let p = 0;
+        if (burning) {
+          const t = Math.max(0, Math.min(1, (now - burnStart) / BURN_MS));
+          p = Math.pow(t, 1.28) * 1.06;
+        }
+
+        lastP = Math.min(1.06, p);
+        draw(lastP);
+        spawnFire(p);
+        drawFire(dt);
+
+        // camera push-in
+        const s = 1 + Math.min(1, p) * 0.07;
+        paperEl.style.transform = `scale(${s})`;
+
+        // warm light follows the burn
+        warm.style.opacity = String(0.28 + Math.min(1, p) * 0.5);
+
+        if (burning && p >= 1.02 && !done) {
+          showMessage();
+        }
+
+        requestAnimationFrame(loop);
+      }
+
+      /* =====================================
+              Init
+      ===================================== */
+
+      function measure() {
+        const r = paperEl.getBoundingClientRect();
+        W = Math.round(r.width);
+        H = Math.round(r.height);
+        canvas.width = Math.round(W * DPR);
+        canvas.height = Math.round(H * DPR);
+        canvas.style.width = W + "px";
+        canvas.style.height = H + "px";
+      }
+
+      function init() {
+        measure();
+        buildField();
+
+        const fontsReady =
+          document.fonts && document.fonts.load
+            ? Promise.all([
+                document.fonts.load('700 60px "Dancing Script"'),
+                document.fonts.load('400 40px "Aref Ruqaa"'),
+                document.fonts.load('900 40px "Cairo"'),
+              ]).catch(() => {})
+            : Promise.resolve();
+
+        fontsReady.then(() => {
+          buildPaper();
+
+          if (debugFrame !== null) {
+            const p = Math.min(1.06, debugFrame);
+            embers = [];
+            for (let k = 0; k < 22; k++) {
+              spawnFire(p);
+              drawFire(1 / 60);
+            }
+            draw(p);
+            drawFire(0.0001);
+            warm.style.opacity = String(0.28 + Math.min(1, p) * 0.5);
+            paperEl.style.transform = "scale(" + (1 + Math.min(1, p) * 0.07) + ")";
+            return;
+          }
+
+          if (forceMsg) {
+            draw(1.06);
+            showMessage();
+            return;
+          }
+
+          draw(0);
+          requestAnimationFrame(loop);
+
+          // auto start like the video, or on first touch
+          setTimeout(startBurn, 2200);
+          burnScene.addEventListener("pointerdown", startBurn, { once: true });
+        });
+      }
+
+      /* floating hearts on the message scene */
+
+      (function floatingHearts() {
+        const box = $("floating");
+        if (!box) return;
+        const colors = ["#ffd166", "#ff8fa3", "#ff4d6d", "#ffe3e8"];
+        const heart = (c) =>
+          '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29S3 21.2 3 12.9C3 8.6 6.3 5.4 10.3 5.4c2.4 0 4.5 1.2 5.7 3.1 1.2-1.9 3.3-3.1 5.7-3.1 4 0 7.3 3.2 7.3 7.5C29 21.2 16 29 16 29z" fill="' + c + '"/></svg>';
+        for (let i = 0; i < 14; i++) {
+          const s = document.createElement("span");
+          const size = rand(10, 20);
+          s.innerHTML = heart(colors[Math.floor(Math.random() * colors.length)]);
+          s.style.left = Math.random() * 100 + "%";
+          s.style.width = size + "px";
+          s.style.height = size + "px";
+          s.style.animationDuration = rand(9, 18) + "s";
+          s.style.animationDelay = rand(0, 12) + "s";
+          box.appendChild(s);
+        }
+      })();
+
+      window.addEventListener("load", init);
+      let lastP = 0;
+      window.addEventListener("resize", () => {
+        if (done || debugFrame !== null || forceMsg) return;
+        measure();
+        buildField();
+        if (paperCanvas) buildPaper();
+        draw(lastP);
+      });
+    </script>
+  </body>
+</html>
