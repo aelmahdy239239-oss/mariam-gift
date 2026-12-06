@@ -24,7 +24,7 @@ if (enterBtn) {
 
     const error = document.getElementById("error");
 
-    if (password === "1/1/2010") {
+    if (password === "5/5/2010") {
       document.body.style.opacity = "0";
 
       setTimeout(() => {
@@ -76,17 +76,6 @@ const gift = document.getElementById("gift");
 
 const hiddenMessage = document.getElementById("hiddenMessage");
 
-if (gift) {
-  gift.addEventListener("click", () => {
-    hiddenMessage.style.display = "block";
-
-    gift.innerHTML = "💖";
-
-    gift.style.animation = "none";
-
-    createCelebration();
-  });
-}
 
 /* =====================================
         Celebration Hearts
@@ -203,24 +192,23 @@ const revealElements = document.querySelectorAll(
   ".message-card, .gallery-container img, .counter-box",
 );
 
-const revealObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("show");
-      }
-    });
-  },
-  {
-    threshold: 0.15,
-  },
-);
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("show");
+      });
+    },
+    { threshold: 0.15 },
+  );
 
-revealElements.forEach((element) => {
-  element.classList.add("hidden");
-
-  revealObserver.observe(element);
-});
+  revealElements.forEach((element) => {
+    element.classList.add("hidden");
+    revealObserver.observe(element);
+  });
+} else {
+  revealElements.forEach((element) => element.classList.add("show"));
+}
 
 /* =====================================
         Typing Effect
@@ -311,19 +299,7 @@ document.addEventListener("click", (e) => {
   }, 1000);
 });
 
-/* =====================================
-        Smooth Navbar Links
-===================================== */
-
-document.querySelectorAll(".navbar li").forEach((item) => {
-  item.addEventListener("click", () => {
-    window.scrollTo({
-      top: window.innerHeight,
-
-      behavior: "smooth",
-    });
-  });
-});
+/* Navbar anchors use their native href targets with CSS smooth scrolling. */
 /* =====================================
         Floating Particles
 ===================================== */
@@ -427,9 +403,246 @@ function confetti() {
   }
 }
 
+
+
+
 if (gift) {
   gift.addEventListener("click", () => {
+    if (hiddenMessage) hiddenMessage.style.display = "block";
+    gift.textContent = "💖";
+    gift.style.animation = "none";
+    createCelebration();
     confetti();
   });
 }
 
+/* =====================================
+        Nada additions - petals, scratch, stars, deck
+===================================== */
+
+const PETALS_TEXT = [
+  "إنتي من الناس اللي بتحترم إنها تتعلم، وده مش حاجة صغيرة.",
+  "لما تكوني متضايقة، خدي نفس عميق. إنتي أقوى من اللي في دماغك.",
+  "خدي وقتك. الطريق اللي إنتي فيه مش سريع، ومش لازم يكون.",
+  "أنا بحب أرخم عليكي، بس ده هزار. عمري ما قصدت حاجة.",
+  "إنتي بتفرقي في يوم حد من غير ما تعرفي.",
+  "أي حاجة إنتي عايزاها، إنتي قدها. وأنا في ضهرك."
+];
+
+const STARS_TEXT = [
+  "إنتي كفاية زي ما إنتي.",
+  "تعبك مش ضايع، حتى لو محدش شافه.",
+  "لو وقعتي، مش هتقعي لوحدك.",
+  "ضحكتك حلوة، ده مش مجاملة.",
+  "الخوف طبيعي، بس مش دليل.",
+  "إنتي أذكى مما بتفتكري.",
+  "الأيام الوحشة بتخلص.",
+  "أنا هنا لو احتجتيني.",
+  "الناس اللي بتحترم شغلها قليلين، وإنتي منهم."
+];
+
+const DECK = [
+  ["تشجيع", "إنتي أذكى من إنك تحتاجي تثبتيها لحد. ذاكري بثقة، مش بخوف."],
+  ["تشجيع", "يوم وحش مش معناه إنتي وحشة. نامي، وبكرة الدماغ بيشتغل أحسن."],
+  ["تشجيع", "مسار الأعمال مش صعب عليكي، هو بس محتاج وقت."],
+  ["تشجيع", "لو درجتك جت أقل من تعبك، ده مش مقياس لقيمتك."],
+  ["تشجيع", "إنتي من الناس اللي بتخلص اللي بتبدأه."],
+  ["تشجيع", "الامتحان بيقيس معلومة، مش شخصية. إنتي أكبر من ورقة."],
+  ["تشجيع", "خدي بريك عشر دقايق. ده مش تضييع وقت."],
+  ["تشجيع", "أنا واثق فيكي أكتر من ثقتك في نفسك."],
+  ["تشجيع", "مش لازم تكوني الأولى، لازم تكوني مرتاحة إنك عملتي اللي عليكي."],
+  ["تشجيع", "كل مرة تقولي مش هعرف، إنتي بتغلطي في حق نفسك."],
+  ["هزار", "لو زهقتي مني، أنا نفسي بزهق مني. بس مش هسيبك تزهقي لوحدك."],
+  ["هزار", "أنا بحب أرخم عليكي، بس بحسب كلامي قبل ما أقوله."],
+  ["هزار", "إنتي الوحيدة اللي بتعملي فيها إنك مش مهتمة، وأنا اللي بياخد باله."],
+  ["هزار", "أنا بعمل دراما تلات دقايق وبرجع أتكلم عادي."],
+  ["هزار", "كل مرة بقول مش مهتم، ربنا بيضحك."],
+  ["ود", "عندك نظرة هادية بتخلي الكلام معاكي مريح."],
+  ["ود", "ضحكتك بتطلع في نص الكلام، وده أحلى جزء فيه."],
+  ["ود", "إنتي بتشتغلي على نفسك من غير ما بتتكلمي عن ده، وده اللي يتحترم."],
+  ["ود", "فيكي حاجة هادية بتخلي الواحد يهدى."],
+  ["ود", "أنا مش بحب الكلام الكبير، بس إنتي بتستاهلي كلام طيب."],
+  ["ود", "ربنا رزقك دماغ شغالة وقلب طيب. حافظي عليهم."],
+  ["ود", "إنتي من الحاجات الحلوة اللي بتحصل من غير ميعاد."],
+  ["ود", "كلامك معايا بيفرق في يومي، وده مش مجاملة."],
+  ["ود", "خليكي زي ما إنتي، ده أحسن حاجة تعمليها."]
+];
+
+/* ---- Rose petals ---- */
+(function () {
+  const petals = document.querySelectorAll(".petal");
+  const box = document.getElementById("petalMsg");
+  if (!petals.length || !box) return;
+  petals.forEach((p) => {
+    p.addEventListener("click", () => {
+      const i = Number(p.dataset.i);
+      petals.forEach((x) => x.classList.remove("open"));
+      p.classList.add("open");
+      box.innerHTML = "";
+      const el = document.createElement("p");
+      el.textContent = PETALS_TEXT[i] || "";
+      box.appendChild(el);
+    });
+  });
+})();
+
+/* ---- Stars ---- */
+(function () {
+  const stars = document.querySelectorAll(".star");
+  const line = document.getElementById("skyLine");
+  if (!stars.length || !line) return;
+  stars.forEach((s) => {
+    s.addEventListener("click", () => {
+      const i = Number(s.dataset.i);
+      s.classList.add("done");
+      line.textContent = STARS_TEXT[i] || "";
+    });
+  });
+})();
+
+/* ---- Message deck ---- */
+(function () {
+  const card = document.getElementById("deckCard");
+  const tag = document.getElementById("deckTag");
+  const text = document.getElementById("deckText");
+  const next = document.getElementById("deckNext");
+  const count = document.getElementById("deckCount");
+  if (!card || !next) return;
+  let pos = 0;
+  const ar = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
+  const toAr = (n) => String(n).split("").map((d) => ar[Number(d)] || d).join("");
+  const show = () => {
+    tag.textContent = DECK[pos][0];
+    text.textContent = DECK[pos][1];
+    if (count) count.textContent = toAr(pos + 1) + " من " + toAr(DECK.length);
+  };
+  show();
+  next.addEventListener("click", () => {
+    card.classList.add("flip");
+    setTimeout(() => {
+      pos = (pos + 1) % DECK.length;
+      show();
+      card.classList.remove("flip");
+    }, 280);
+  });
+})();
+
+/* ---- Scratch card ---- */
+(function () {
+  const cv = document.getElementById("scratchCanvas");
+  const hint = document.getElementById("scratchHint");
+  if (!cv) return;
+  const ctx = cv.getContext("2d");
+  if (!ctx) return;
+  let drawn = false;
+
+  function paint() {
+    const w = cv.clientWidth;
+    const h = cv.clientHeight;
+    if (!w || !h) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(w * dpr);
+    cv.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, "#c9971f");
+    g.addColorStop(0.3, "#ffd166");
+    g.addColorStop(0.55, "#b9832f");
+    g.addColorStop(0.8, "#ffe6a8");
+    g.addColorStop(1, "#a5742a");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    ctx.globalAlpha = 0.12;
+    for (let i = 0; i < 700; i++) {
+      ctx.fillStyle = i % 2 ? "#fff8e6" : "#7a5320";
+      ctx.fillRect(Math.random() * w, Math.random() * h, 1.4, 1.4);
+    }
+    ctx.globalAlpha = 1;
+    drawn = true;
+  }
+
+  function erase(x1, y1, x2, y2) {
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.lineWidth = 38;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(x2, y2, 19, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalCompositeOperation = "source-over";
+  }
+
+  function percentClear() {
+    try {
+      const d = ctx.getImageData(0, 0, cv.width, cv.height).data;
+      let clear = 0;
+      let total = 0;
+      for (let i = 3; i < d.length; i += 4 * 40) {
+        total++;
+        if (d[i] < 24) clear++;
+      }
+      return total ? clear / total : 0;
+    } catch (e) {
+      return 0;
+    }
+  }
+
+  let drawing = false;
+  let last = null;
+  const pos = (e) => {
+    const r = cv.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  };
+
+  cv.addEventListener("pointerdown", (e) => {
+    if (!drawn) paint();
+    cv.setPointerCapture(e.pointerId);
+    drawing = true;
+    last = pos(e);
+    erase(last.x, last.y, last.x, last.y);
+  });
+  cv.addEventListener("pointermove", (e) => {
+    if (!drawing) return;
+    const p = pos(e);
+    if (last) erase(last.x, last.y, p.x, p.y);
+    last = p;
+  });
+  const stop = () => {
+    if (!drawing) return;
+    drawing = false;
+    last = null;
+    if (percentClear() > 0.42) {
+      cv.classList.add("gone");
+      if (hint) hint.classList.add("gone");
+    }
+  };
+  cv.addEventListener("pointerup", stop);
+  cv.addEventListener("pointerleave", stop);
+  window.addEventListener("resize", () => {
+    if (cv.classList.contains("gone")) return;
+    paint();
+  });
+  paint();
+})();
+
+/* ---- keep new cards in the reveal animation ---- */
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  const extra = document.querySelectorAll(".petal-msg, .scratch-box, .sky, .deck-card, .truth-card, .roses img");
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) en.target.classList.add("show");
+      });
+    },
+    { threshold: 0.12 }
+  );
+  extra.forEach((el) => {
+    el.classList.add("hidden");
+    io.observe(el);
+  });
+})();
