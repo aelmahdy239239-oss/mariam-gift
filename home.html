@@ -5,7 +5,7 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>إلى شخص مميز 🤍</title>
+    <title>هدية إلى Nada 🤍</title>
 
     <link rel="stylesheet" href="style.css" />
 
@@ -46,7 +46,9 @@
 
         <li><a href="#messages">الرسائل</a></li>
 
-        <li><a href="#memories">الذكريات</a></li>
+        <li><a href="#petals">الوردة</a></li>
+
+        <li><a href="#deck">الرسائل</a></li>
 
         <li><a href="#surprise">المفاجأة</a></li>
       </ul>
@@ -56,7 +58,7 @@
 
     <section class="hero" id="hero">
       <div class="hero-content">
-        <span> ✨ إلى شخص مميز ✨ </span>
+        <span> ✨ إلى Nada ✨ </span>
 
         <h1>هناك أشخاص يجعلون للحياة معنى أجمل</h1>
 
@@ -141,17 +143,109 @@
       </div>
     </section>
 
-    <!-- Flowers Gallery -->
 
-    <section class="gallery" id="memories">
-      <h2>أشياء جميلة تشبهك 🌸</h2>
+    <!-- Roses Decoration -->
 
-      <div class="gallery-container">
-        <img src="images/download (1).jpg" />
+    <section class="roses" aria-hidden="true">
+      <img src="images/download (1).jpg" alt="" />
 
-        <img src="images/download.jpg" />
+      <img src="images/download (2).jpg" alt="" />
 
-        <img src="images/download (4).jpg" />
+      <img src="images/download (4).jpg" alt="" />
+    </section>
+
+    <!-- Rose Petals -->
+
+    <section class="petals-section" id="petals">
+      <h2>وردة، وكل ورقة كلمة 🌹</h2>
+
+      <p class="section-sub">المسي أي ورقة من الوردة</p>
+
+      <div class="petal-wrap">
+        <div class="petal-flower">
+          <button class="petal" data-i="0" style="transform: rotate(0deg) translateY(-58px)" aria-label="ورقة 1"><span></span></button>
+          <button class="petal" data-i="1" style="transform: rotate(60deg) translateY(-58px)" aria-label="ورقة 2"><span></span></button>
+          <button class="petal" data-i="2" style="transform: rotate(120deg) translateY(-58px)" aria-label="ورقة 3"><span></span></button>
+          <button class="petal" data-i="3" style="transform: rotate(180deg) translateY(-58px)" aria-label="ورقة 4"><span></span></button>
+          <button class="petal" data-i="4" style="transform: rotate(240deg) translateY(-58px)" aria-label="ورقة 5"><span></span></button>
+          <button class="petal" data-i="5" style="transform: rotate(300deg) translateY(-58px)" aria-label="ورقة 6"><span></span></button>
+          <span class="petal-core"></span>
+        </div>
+
+        <div class="petal-msg" id="petalMsg">
+          <p>مفيش ورقة مفتوحة لسه، المسي واحدة.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scratch Card -->
+
+    <section class="scratch-section" id="scratch">
+      <h2>كارت الحك ✨</h2>
+
+      <p class="section-sub">احتكي على الكارت بإصبعك</p>
+
+      <div class="scratch-box">
+        <div class="scratch-text">
+          <strong>خديها مني</strong>
+
+          <span>إنتي هتعدي السنة دي، وهتعديها وإنتي رافعة راسك.</span>
+        </div>
+
+        <canvas id="scratchCanvas"></canvas>
+
+        <span class="scratch-hint" id="scratchHint">احتكي هنا</span>
+      </div>
+    </section>
+
+    <!-- Stars -->
+
+    <section class="stars-section" id="stars">
+      <h2>سماء صغيرة 🌙</h2>
+
+      <p class="section-sub">دوسي على أي نجمة</p>
+
+      <div class="sky" id="sky">
+          <button class="star" data-i="0" style="left:18%;top:24%" aria-label="نجمة 1"></button>
+          <button class="star" data-i="1" style="left:44%;top:14%" aria-label="نجمة 2"></button>
+          <button class="star" data-i="2" style="left:72%;top:26%" aria-label="نجمة 3"></button>
+          <button class="star" data-i="3" style="left:28%;top:46%" aria-label="نجمة 4"></button>
+          <button class="star" data-i="4" style="left:58%;top:44%" aria-label="نجمة 5"></button>
+          <button class="star" data-i="5" style="left:84%;top:48%" aria-label="نجمة 6"></button>
+          <button class="star" data-i="6" style="left:14%;top:66%" aria-label="نجمة 7"></button>
+          <button class="star" data-i="7" style="left:46%;top:64%" aria-label="نجمة 8"></button>
+          <button class="star" data-i="8" style="left:76%;top:68%" aria-label="نجمة 9"></button>
+        <div class="sky-line" id="skyLine">السماء مستنية منك لمسة.</div>
+      </div>
+    </section>
+
+    <!-- Message Deck -->
+
+    <section class="deck-section" id="deck">
+      <h2>رسايل صغيرة 💌</h2>
+
+      <p class="section-sub">كل ما تدوسي، تطلعلك رسالة</p>
+
+      <div class="deck-card" id="deckCard">
+        <span class="deck-tag" id="deckTag">تشجيع</span>
+
+        <p id="deckText">إنتي أذكى من إنك تحتاجي تثبتيها لحد.</p>
+      </div>
+
+      <div class="deck-bar">
+        <button class="btn-soft" id="deckNext">رسالة تانية</button>
+
+        <span class="deck-count" id="deckCount">١ من ٢٤</span>
+      </div>
+
+      <div class="truth-card">
+        <h3>حاجة عايزك متأكدة منها</h3>
+
+        <p>
+          كل مرة برخم عليكي، ده هزار. عمري ما قصدت أقلل منك. أنا بحترمك، وبشوفك
+          من الناس اللي الواحد بيتمنى يكون في حياته. ولو هزار زاد عن حده، قوليلي
+          وأنا أوقف.
+        </p>
       </div>
     </section>
 
@@ -180,7 +274,9 @@
       </div>
     </section>
 
-    <footer>صنع بكل اهتمام 🤍</footer>
+    <footer>
+      <span class="signature">Ahmed Elmahdy</span>
+    </footer>
 
     <script src="script.js"></script>
   </body>
