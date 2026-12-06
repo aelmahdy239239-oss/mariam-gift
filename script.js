@@ -133,7 +133,7 @@ function createCelebration() {
         Birthday Counter
 ===================================== */
 
-const birthDate = new Date("2010-01-01T00:00:00");
+const birthDate = new Date("2010-05-05T00:00:00");
 
 function updateCounter() {
   const now = new Date();
